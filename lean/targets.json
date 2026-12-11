@@ -24,6 +24,30 @@
           "value": "确定中间预算区间内不同特征值个数的最大值，并用点与平坦的关联关系判定给定预算内每个候选谱能否实现。"
         }
       },
+      "review": {
+        "boundary_cases": "At full codimension the unique empty flat gives the singleton spectrum containing zero. At the stable threshold the extremal guard ceases to hold while the classification continues to apply.",
+        "correspondence": {
+          "conclusion": "The cardinality obtained by the coefficient threshold test is the greatest attainable size in the intermediate range. Throughout the parameter domain a candidate finite integer spectrum is realizable exactly when its profile coefficient sum is positive.",
+          "correspondence": "The hyperplane subset sum selects precisely the lists with spanning support. The monomial exponents are the integer characters of all tested flats. Grouping their coefficients by image yields the exact-spectrum test and grouping by image size yields the extremal calculation.",
+          "definitions": "The target uses a finite coordinate vector space, subspaces for projective points and flats, and occurrence lists for point multisets. A flat character is its incidence count and a spectrum is the image of those counts.",
+          "hypotheses": "Every finite field is allowed. Codimension is positive, bounded by dimension, and dimension is bounded by the budget. The extremal formula begins at the complement of the established full-spectrum range and ends before a full set of distinct flat values becomes attainable.",
+          "reviewer": "site-review-zJWoBD8P2dcw5_vRvX8qXwvIaF5RuyvYMj5vBBJRs4U",
+          "scope": "This registration covers both sentences of Problem Five dot Two. The paper emphasizes interior codimension for its extremal question and uses the full generality of the definitions for its wider realizability question.",
+          "source_statement": "The fixed first preprint, Section Five on page twenty-four, poses Problem Five dot Two in two sentences, asking for the intermediate extremal value and for all realizable finite spectra."
+        },
+        "dependencies": "The proposition imports Mathlib for finite subspaces and integer multivariate polynomials. Source Theorem One dot Two and the threshold definition identify the regime, and the frozen formula uses elementary finite incidence and hyperplane inclusion-exclusion.",
+        "domains": "The finite field gives a prime-power cardinality. Codimension, dimension, budget, and list length are natural numbers, and the candidate spectrum is a finite set of integers.",
+        "evidence": {
+          "audit_sha256": "bc8ced363e685d76fa44ceee4d5f06af2adb2adfb756a68b2c87d687bf121736",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0ed0017ec839b613103733d6cd6d6ea467ada4a4e96e8f02365402bb68d9d67e"
+        },
+        "nonvacuity": "Coordinate lines supply feasible systems. For the two-element field in dimension four at codimension two and budget nine, the size bound of eight is below the thirty-five flats and the lower edge of the intermediate range is attained.",
+        "preparer": "site-publication-653bdb842b59ac8d7fb3ace2fcc93cfdfc9f2529",
+        "reviewer": "site-review-zJWoBD8P2dcw5_vRvX8qXwvIaF5RuyvYMj5vBBJRs4U",
+        "source_sha256": "7326c511499e44dd36f54af4a9277f56e155b27032b3231b94860ad480c5fa28",
+        "target_digest": "9653de5f6f9350a8f79ad61b132cdb383406c0a88ca54c953ad0c184784c3e33"
+      },
       "source": {
         "authors": [
           "Shitao Li",
@@ -36,7 +60,7 @@
         "revision": "653bdb842b59ac8d7fb3ace2fcc93cfdfc9f2529",
         "sha256": "7326c511499e44dd36f54af4a9277f56e155b27032b3231b94860ad480c5fa28"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9653de5f6f9350a8f79ad61b132cdb383406c0a88ca54c953ad0c184784c3e33"
     }
   }
