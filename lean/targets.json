@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-221319-8A98-ExtremalAndRealizableProjectiveCharacterSpectra",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine $L_r(n,k,q)$ in the intermediate range $2^{k-r+1}\\le n-r+1$ and $n<\\nu_r(k,q)$, especially when $1<r<k-1$. More generally, for any parameters in the stated domain and any finite set $S\\subseteq\\mathbb Z$, characterize when $\\Sigma_r(M)=S$ for a spanning multiset $M$ with $|M|\\le n$.\n\nThe Lean target uses the following explicit coefficient formula for the value and the realizability criterion. Let $\\mathcal H$ be the set of hyperplanes of $V$. For $T\\subseteq\\mathcal H$, define $B_T$ and $G$ over the integers with variables $x_U$ indexed by $U\\in\\mathcal F_r$.\n$$\nB_T(\\mathbf x)=\n\\sum_{\\substack{P\\in\\Pi\\\\ P\\subseteq H\\ \\text{for every }H\\in T}}\n\\prod_{\\substack{U\\in\\mathcal F_r\\\\ P\\subseteq U}}x_U,\n\\qquad\nG(\\mathbf x)=\\sum_{T\\subseteq\\mathcal H}(-1)^{|T|}\\sum_{m=0}^{n}B_T(\\mathbf x)^m.\n$$\nFor each $a\\colon\\mathcal F_r\\to\\{0,\\ldots,n\\}$, let $I(a)=\\{a(U):U\\in\\mathcal F_r\\}$ and $C(a)=[\\prod_{U\\in\\mathcal F_r}x_U^{a(U)}]G(\\mathbf x)$, where brackets extract the coefficient of the indicated monomial.\n\nProve the exact value formula in the intermediate range and the realizability criterion throughout the stated domain.\n$$\nL_r(n,k,q)=\\sum_{j=1}^{b}\\mathbf 1\\!\\left\\{\\sum_{a:\\,|I(a)|\\ge j} C(a)>0\\right\\},\n$$\n$$\nS=\\Sigma_r(M)\\ \\text{for some spanning }M\\text{ with }|M|\\le n\n\\quad\\Longleftrightarrow\\quad\n\\sum_{a:\\,I(a)=S} C(a)>0.\n$$",
+          "title": "Extremal sizes and realizable character spectra of finite projective systems",
+          "value": "Determines the largest number of distinct character values at an intermediate budget and gives an incidence-based test for every proposed spectrum under a fixed budget."
+        },
+        "zh": {
+          "statement": "在 $2^{k-r+1}\\le n-r+1$ 且 $n<\\nu_r(k,q)$ 的中间区间内，确定 $L_r(n,k,q)$，尤其关注 $1<r<k-1$。更一般地，对上述定义域内的任意参数以及任意有限整数集 $S\\subseteq\\mathbb Z$，刻画何时存在总重数 $|M|\\le n$ 的张成多重集 $M$ 使得 $\\Sigma_r(M)=S$。\n\nLean 目标用以下显式系数公式给出极值和可实现性判据。设 $\\mathcal H$ 是 $V$ 的所有超平面的集合。对 $T\\subseteq\\mathcal H$，以 $\\mathcal F_r$ 为下标集取整系数多项式的变量 $x_U$，定义\n$$\nB_T(\\mathbf x)=\n\\sum_{\\substack{P\\in\\Pi\\\\ P\\subseteq H\\ \\forall H\\in T}}\n\\prod_{\\substack{U\\in\\mathcal F_r\\\\ P\\subseteq U}}x_U,\n\\qquad\nG(\\mathbf x)=\\sum_{T\\subseteq\\mathcal H}(-1)^{|T|}\\sum_{m=0}^{n}B_T(\\mathbf x)^m.\n$$\n对每个 $a\\colon\\mathcal F_r\\to\\{0,\\ldots,n\\}$，记 $I(a)=\\{a(U):U\\in\\mathcal F_r\\}$ 及 $C(a)=[\\prod_{U\\in\\mathcal F_r}x_U^{a(U)}]G(\\mathbf x)$，其中方括号表示提取所指单项式的系数。\n\n证明中间区间内的极值公式，以及适用于上述整个定义域的可实现性判据。\n$$\nL_r(n,k,q)=\\sum_{j=1}^{b}\\mathbf 1\\!\\left\\{\\sum_{a:\\,|I(a)|\\ge j} C(a)>0\\right\\},\n$$\n$$\n\\exists M\\quad \\bigl(M\\text{ 张成}\\ \\land\\ |M|\\le n\\ \\land\\ S=\\Sigma_r(M)\\bigr)\n\\quad\\Longleftrightarrow\\quad\n\\sum_{a:\\,I(a)=S} C(a)>0.\n$$",
+          "title": "有限射影系统特征谱的极值与可实现性",
+          "value": "确定中间预算区间内不同特征值个数的最大值，并用点与平坦的关联关系判定给定预算内每个候选谱能否实现。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Shitao Li",
+          "Yang Li",
+          "Gaojun Luo"
+        ],
+        "locator": "Section Five, Problem Five dot Two, on page twenty-four.",
+        "path": "README.md",
+        "prior_credit": "Shitao Li, Yang Li and Gaojun Luo posed both requests in Problem Five dot Two and proved the full-spectrum construction and the exact point-flat case in Theorem One dot Two. The hyperplane inclusion-exclusion formula is the formalization used for this registration.",
+        "revision": "653bdb842b59ac8d7fb3ace2fcc93cfdfc9f2529",
+        "sha256": "7326c511499e44dd36f54af4a9277f56e155b27032b3231b94860ad480c5fa28"
+      },
+      "state": "preparing",
+      "target_digest": "9653de5f6f9350a8f79ad61b132cdb383406c0a88ca54c953ad0c184784c3e33"
+    }
+  }
 }
