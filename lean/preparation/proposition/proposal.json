@@ -1,0 +1,125 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $q$ be any prime power and let $k,r,n$ be integers with $1\\le r\\le k\\le n$. Write $V=\\mathbb F_q^k$ and $\\Pi=\\operatorname{PG}(k-1,q)$.",
+      "id": "finite-field-domain",
+      "lean_fragment": "    ∀ (K : Type) [Field K] [Fintype K] (k r n : ℕ),\n      1 ≤ r → r ≤ k → k ≤ n →\n      let V := Fin k → K",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Identify the points of $\\Pi$ with the one-dimensional subspaces of $V$. Write $\\mathcal F_r$ for the $(k-r)$-dimensional subspaces of $V$, identified with the codimension-$r$ flats of $\\Pi$. When $r=k$, the zero subspace gives the unique empty flat.",
+      "id": "projective-points-and-flats",
+      "lean_fragment": "      let subspaces : Finset (Submodule K V) :=\n        (Finset.univ : Finset V).powerset.image fun A =>\n          Submodule.span K (↑A : Set V)\n      let points := subspaces.filter fun P => Module.finrank K P = 1\n      let flats := subspaces.filter fun U => Module.finrank K U = k - r\n      let hyperplanes := subspaces.filter fun H => Module.finrank K H = k - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A spanning projective multiset $M$ assigns a nonnegative integer multiplicity $m(P)$ to each point $P$ of $\\Pi$, with the points of positive multiplicity spanning $V$. Its total multiplicity is $|M|=\\sum_{P\\in\\Pi}m(P)$.",
+      "id": "spanning-occurrences",
+      "lean_fragment": "      let realizes : Finset ℤ → Prop :=\n        fun S =>\n          ∃ (m : ℕ) (v : Fin m → ↥points),\n            m ≤ n ∧ iSup (fun i => (v i).val) = ⊤ ∧ spectrum v = S",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\operatorname{Char}_M(U)=\\sum_{P\\subseteq U}m(P),\\qquad\n\\Sigma_r(M)=\\{\\operatorname{Char}_M(U):U\\in\\mathcal F_r\\},\\qquad\nL_r(n,k,q)=\\max_{\\substack{M\\ \\mathrm{spanning}\\\\ |M|\\le n}}|\\Sigma_r(M)|.\n$$",
+      "id": "characters-and-attainable-sizes",
+      "lean_fragment": "      let spectrum : ∀ {m : ℕ}, (Fin m → ↥points) → Finset ℤ :=\n        fun {m} v =>\n          (Finset.univ : Finset (↥flats)).image fun U =>\n            ((Finset.univ.filter fun i : Fin m => (v i).val ≤ U.val).card : ℤ)\n      let realizes : Finset ℤ → Prop :=\n        fun S =>\n          ∃ (m : ℕ) (v : Fin m → ↥points),\n            m ≤ n ∧ iSup (fun i => (v i).val) = ⊤ ∧ spectrum v = S\n      let attainableSize : ℕ → Prop :=\n        fun d => ∃ S : Finset ℤ, realizes S ∧ S.card = d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine $L_r(n,k,q)$ in the intermediate range $2^{k-r+1}\\le n-r+1$ and $n<\\nu_r(k,q)$, especially when $1<r<k-1$.",
+      "id": "intermediate-range",
+      "lean_fragment": "      ((2 ^ (k - r + 1) ≤ n - r + 1 ∧ ¬ attainableSize flats.card) →\n        IsGreatest {d : ℕ | attainableSize d} extremalValue) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target uses the following explicit coefficient formula for the value and the realizability criterion. Let $\\mathcal H$ be the set of hyperplanes of $V$. For $T\\subseteq\\mathcal H$, define $B_T$ and $G$ over the integers with variables $x_U$ indexed by $U\\in\\mathcal F_r$.\n$$\nB_T(\\mathbf x)=\n\\sum_{\\substack{P\\in\\Pi\\\\ P\\subseteq H\\ \\text{for every }H\\in T}}\n\\prod_{\\substack{U\\in\\mathcal F_r\\\\ P\\subseteq U}}x_U,\n\\qquad\nG(\\mathbf x)=\\sum_{T\\subseteq\\mathcal H}(-1)^{|T|}\\sum_{m=0}^{n}B_T(\\mathbf x)^m.\n$$",
+      "id": "incidence-counting-polynomial",
+      "lean_fragment": "      let countingPolynomial : MvPolynomial (↥flats) ℤ :=\n        hyperplanes.powerset.sum fun T =>\n          let pointPolynomial : MvPolynomial (↥flats) ℤ :=\n            (points.filter fun P => ∀ H ∈ T, P ≤ H).sum fun P =>\n              MvPolynomial.monomial\n                ((Finset.univ : Finset (↥flats)).sum fun U =>\n                  Finsupp.single U (if P ≤ U.val then (1 : ℕ) else 0))\n                (1 : ℤ)\n          MvPolynomial.C ((-1 : ℤ) ^ T.card) *\n            (Finset.range (n + 1)).sum (fun m => pointPolynomial ^ m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $a\\colon\\mathcal F_r\\to\\{0,\\ldots,n\\}$, let $I(a)=\\{a(U):U\\in\\mathcal F_r\\}$ and $C(a)=[\\prod_{U\\in\\mathcal F_r}x_U^{a(U)}]G(\\mathbf x)$, where brackets extract the coefficient of the indicated monomial.",
+      "id": "profiles-and-coefficients",
+      "lean_fragment": "      let profiles : Finset (↥flats → Fin (n + 1)) := Finset.univ\n      let profileImage : (↥flats → Fin (n + 1)) → Finset ℤ :=\n        fun a => (Finset.univ : Finset (↥flats)).image fun U => ((a U).val : ℤ)\n      let profileCount : (↥flats → Fin (n + 1)) → ℤ :=\n        fun a =>\n          MvPolynomial.coeff\n            ((Finset.univ : Finset (↥flats)).sum fun U => Finsupp.single U (a U).val)\n            countingPolynomial",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove the exact value formula in the intermediate range and the realizability criterion throughout the stated domain.\n$$\nL_r(n,k,q)=\\sum_{j=1}^{b}\\mathbf 1\\!\\left\\{\\sum_{a:\\,|I(a)|\\ge j} C(a)>0\\right\\},\n$$",
+      "id": "exact-extremal-value",
+      "lean_fragment": "      let extremalValue : ℕ :=\n        ((Finset.Icc 1 flats.card).filter fun j =>\n          0 < ((profiles.filter fun a => j ≤ (profileImage a).card).sum profileCount)).card\n      ((2 ^ (k - r + 1) ≤ n - r + 1 ∧ ¬ attainableSize flats.card) →\n        IsGreatest {d : ℕ | attainableSize d} extremalValue) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nS=\\Sigma_r(M)\\ \\text{for some spanning }M\\text{ with }|M|\\le n\n\\quad\\Longleftrightarrow\\quad\n\\sum_{a:\\,I(a)=S} C(a)>0.\n$$",
+      "id": "all-realizable-spectra",
+      "lean_fragment": "      (∀ S : Finset ℤ, realizes S ↔\n        0 < ((profiles.filter fun a => profileImage a = S).sum profileCount))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-653bdb842b59ac8d7fb3ace2fcc93cfdfc9f2529",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition specifies an integer coefficient calculation using point and flat incidences and inclusion-exclusion over hyperplanes. It asks for the resulting exact extremal value and a positivity criterion for each candidate spectrum.",
+      "credit": "Shitao Li, Yang Li and Gaojun Luo posed both questions in Problem Five dot Two. Their preprint supplies the geometric definitions, the full-spectrum construction in the known range, and the exact extremal value when the tested flats are points. The coefficient formula is the answer form chosen for this registration.",
+      "motivation": "Under a bound on total point multiplicity, different flats can share character values. The problem asks how many distinct values can occur between the established full-spectrum range and stable maximum-spectrum range, and which complete sets of values are attainable.",
+      "statement": "Determine $L_r(n,k,q)$ in the intermediate range $2^{k-r+1}\\le n-r+1$ and $n<\\nu_r(k,q)$, especially when $1<r<k-1$. More generally, for any parameters in the stated domain and any finite set $S\\subseteq\\mathbb Z$, characterize when $\\Sigma_r(M)=S$ for a spanning multiset $M$ with $|M|\\le n$.\n\nThe Lean target uses the following explicit coefficient formula for the value and the realizability criterion. Let $\\mathcal H$ be the set of hyperplanes of $V$. For $T\\subseteq\\mathcal H$, define $B_T$ and $G$ over the integers with variables $x_U$ indexed by $U\\in\\mathcal F_r$.\n$$\nB_T(\\mathbf x)=\n\\sum_{\\substack{P\\in\\Pi\\\\ P\\subseteq H\\ \\text{for every }H\\in T}}\n\\prod_{\\substack{U\\in\\mathcal F_r\\\\ P\\subseteq U}}x_U,\n\\qquad\nG(\\mathbf x)=\\sum_{T\\subseteq\\mathcal H}(-1)^{|T|}\\sum_{m=0}^{n}B_T(\\mathbf x)^m.\n$$\nFor each $a\\colon\\mathcal F_r\\to\\{0,\\ldots,n\\}$, let $I(a)=\\{a(U):U\\in\\mathcal F_r\\}$ and $C(a)=[\\prod_{U\\in\\mathcal F_r}x_U^{a(U)}]G(\\mathbf x)$, where brackets extract the coefficient of the indicated monomial.\n\nProve the exact value formula in the intermediate range and the realizability criterion throughout the stated domain.\n$$\nL_r(n,k,q)=\\sum_{j=1}^{b}\\mathbf 1\\!\\left\\{\\sum_{a:\\,|I(a)|\\ge j} C(a)>0\\right\\},\n$$\n$$\nS=\\Sigma_r(M)\\ \\text{for some spanning }M\\text{ with }|M|\\le n\n\\quad\\Longleftrightarrow\\quad\n\\sum_{a:\\,I(a)=S} C(a)>0.\n$$",
+      "title": "Extremal sizes and realizable character spectra of finite projective systems"
+    },
+    "zh": {
+      "contribution": "登记命题由点与平坦的关联关系构造整系数多项式，并对超平面子集使用容斥。两项证明义务是得到中间区间的精确极值，以及证明任意候选谱可实现当且仅当相应的系数和为正。",
+      "credit": "Shitao Li、Yang Li 和 Gaojun Luo 在问题五点二中提出两问。预印本给出几何定义、已知区间内的满谱构造以及所考察平坦为点时的精确极值。系数公式是本次登记采用的回答形式。",
+      "motivation": "在点的总重数受限时，不同平坦的特征值可能相同。原题要求确定已知满谱区间与稳定最大谱区间之间最多可出现多少个不同特征值，并刻画给定预算内能出现的全部特征值集合。",
+      "statement": "在 $2^{k-r+1}\\le n-r+1$ 且 $n<\\nu_r(k,q)$ 的中间区间内，确定 $L_r(n,k,q)$，尤其关注 $1<r<k-1$。更一般地，对上述定义域内的任意参数以及任意有限整数集 $S\\subseteq\\mathbb Z$，刻画何时存在总重数 $|M|\\le n$ 的张成多重集 $M$ 使得 $\\Sigma_r(M)=S$。\n\nLean 目标用以下显式系数公式给出极值和可实现性判据。设 $\\mathcal H$ 是 $V$ 的所有超平面的集合。对 $T\\subseteq\\mathcal H$，以 $\\mathcal F_r$ 为下标集取整系数多项式的变量 $x_U$，定义\n$$\nB_T(\\mathbf x)=\n\\sum_{\\substack{P\\in\\Pi\\\\ P\\subseteq H\\ \\forall H\\in T}}\n\\prod_{\\substack{U\\in\\mathcal F_r\\\\ P\\subseteq U}}x_U,\n\\qquad\nG(\\mathbf x)=\\sum_{T\\subseteq\\mathcal H}(-1)^{|T|}\\sum_{m=0}^{n}B_T(\\mathbf x)^m.\n$$\n对每个 $a\\colon\\mathcal F_r\\to\\{0,\\ldots,n\\}$，记 $I(a)=\\{a(U):U\\in\\mathcal F_r\\}$ 及 $C(a)=[\\prod_{U\\in\\mathcal F_r}x_U^{a(U)}]G(\\mathbf x)$，其中方括号表示提取所指单项式的系数。\n\n证明中间区间内的极值公式，以及适用于上述整个定义域的可实现性判据。\n$$\nL_r(n,k,q)=\\sum_{j=1}^{b}\\mathbf 1\\!\\left\\{\\sum_{a:\\,|I(a)|\\ge j} C(a)>0\\right\\},\n$$\n$$\n\\exists M\\quad \\bigl(M\\text{ 张成}\\ \\land\\ |M|\\le n\\ \\land\\ S=\\Sigma_r(M)\\bigr)\n\\quad\\Longleftrightarrow\\quad\n\\sum_{a:\\,I(a)=S} C(a)>0.\n$$",
+      "title": "有限射影系统特征谱的极值与可实现性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-221319-8A98-ExtremalAndRealizableProjectiveCharacterSpectra",
+  "review_scope": {
+    "boundary_cases": "At full codimension the unique empty flat gives the singleton spectrum containing zero. At the stable threshold the extremal guard ceases to hold while the classification continues to apply.",
+    "correspondence": {
+      "conclusion": "The cardinality obtained by the coefficient threshold test is the greatest attainable size in the intermediate range. Throughout the parameter domain a candidate finite integer spectrum is realizable exactly when its profile coefficient sum is positive.",
+      "correspondence": "The hyperplane subset sum selects precisely the lists with spanning support. The monomial exponents are the integer characters of all tested flats. Grouping their coefficients by image yields the exact-spectrum test and grouping by image size yields the extremal calculation.",
+      "definitions": "The target uses a finite coordinate vector space, subspaces for projective points and flats, and occurrence lists for point multisets. A flat character is its incidence count and a spectrum is the image of those counts.",
+      "hypotheses": "Every finite field is allowed. Codimension is positive, bounded by dimension, and dimension is bounded by the budget. The extremal formula begins at the complement of the established full-spectrum range and ends before a full set of distinct flat values becomes attainable.",
+      "reviewer": "site-review-zJWoBD8P2dcw5_vRvX8qXwvIaF5RuyvYMj5vBBJRs4U",
+      "scope": "This registration covers both sentences of Problem Five dot Two. The paper emphasizes interior codimension for its extremal question and uses the full generality of the definitions for its wider realizability question.",
+      "source_statement": "The fixed first preprint, Section Five on page twenty-four, poses Problem Five dot Two in two sentences, asking for the intermediate extremal value and for all realizable finite spectra."
+    },
+    "dependencies": "The proposition imports Mathlib for finite subspaces and integer multivariate polynomials. Source Theorem One dot Two and the threshold definition identify the regime, and the frozen formula uses elementary finite incidence and hyperplane inclusion-exclusion.",
+    "domains": "The finite field gives a prime-power cardinality. Codimension, dimension, budget, and list length are natural numbers, and the candidate spectrum is a finite set of integers.",
+    "nonvacuity": "Coordinate lines supply feasible systems. For the two-element field in dimension four at codimension two and budget nine, the size bound of eight is below the thirty-five flats and the lower edge of the intermediate range is attained.",
+    "preparer": "site-publication-653bdb842b59ac8d7fb3ace2fcc93cfdfc9f2529",
+    "reviewer": "site-review-zJWoBD8P2dcw5_vRvX8qXwvIaF5RuyvYMj5vBBJRs4U",
+    "source_sha256": "7326c511499e44dd36f54af4a9277f56e155b27032b3231b94860ad480c5fa28",
+    "target_digest": "9653de5f6f9350a8f79ad61b132cdb383406c0a88ca54c953ad0c184784c3e33"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Shitao Li",
+      "Yang Li",
+      "Gaojun Luo"
+    ],
+    "locator": "Section Five, Problem Five dot Two, on page twenty-four.",
+    "path": "README.md",
+    "prior_credit": "Shitao Li, Yang Li and Gaojun Luo posed both requests in Problem Five dot Two and proved the full-spectrum construction and the exact point-flat case in Theorem One dot Two. The hyperplane inclusion-exclusion formula is the formalization used for this registration.",
+    "revision": "653bdb842b59ac8d7fb3ace2fcc93cfdfc9f2529",
+    "sha256": "7326c511499e44dd36f54af4a9277f56e155b27032b3231b94860ad480c5fa28"
+  },
+  "source_digest": "7326c511499e44dd36f54af4a9277f56e155b27032b3231b94860ad480c5fa28",
+  "sources": {
+    "README.md": {
+      "sha256": "7326c511499e44dd36f54af4a9277f56e155b27032b3231b94860ad480c5fa28"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ (K : Type) [Field K] [Fintype K] (k r n : ℕ),\n      1 ≤ r → r ≤ k → k ≤ n →\n      let V := Fin k → K\n      let subspaces : Finset (Submodule K V) :=\n        (Finset.univ : Finset V).powerset.image fun A =>\n          Submodule.span K (↑A : Set V)\n      let points := subspaces.filter fun P => Module.finrank K P = 1\n      let flats := subspaces.filter fun U => Module.finrank K U = k - r\n      let hyperplanes := subspaces.filter fun H => Module.finrank K H = k - 1\n      let spectrum : ∀ {m : ℕ}, (Fin m → ↥points) → Finset ℤ :=\n        fun {m} v =>\n          (Finset.univ : Finset (↥flats)).image fun U =>\n            ((Finset.univ.filter fun i : Fin m => (v i).val ≤ U.val).card : ℤ)\n      let realizes : Finset ℤ → Prop :=\n        fun S =>\n          ∃ (m : ℕ) (v : Fin m → ↥points),\n            m ≤ n ∧ iSup (fun i => (v i).val) = ⊤ ∧ spectrum v = S\n      let attainableSize : ℕ → Prop :=\n        fun d => ∃ S : Finset ℤ, realizes S ∧ S.card = d\n      let countingPolynomial : MvPolynomial (↥flats) ℤ :=\n        hyperplanes.powerset.sum fun T =>\n          let pointPolynomial : MvPolynomial (↥flats) ℤ :=\n            (points.filter fun P => ∀ H ∈ T, P ≤ H).sum fun P =>\n              MvPolynomial.monomial\n                ((Finset.univ : Finset (↥flats)).sum fun U =>\n                  Finsupp.single U (if P ≤ U.val then (1 : ℕ) else 0))\n                (1 : ℤ)\n          MvPolynomial.C ((-1 : ℤ) ^ T.card) *\n            (Finset.range (n + 1)).sum (fun m => pointPolynomial ^ m)\n      let profiles : Finset (↥flats → Fin (n + 1)) := Finset.univ\n      let profileImage : (↥flats → Fin (n + 1)) → Finset ℤ :=\n        fun a => (Finset.univ : Finset (↥flats)).image fun U => ((a U).val : ℤ)\n      let profileCount : (↥flats → Fin (n + 1)) → ℤ :=\n        fun a =>\n          MvPolynomial.coeff\n            ((Finset.univ : Finset (↥flats)).sum fun U => Finsupp.single U (a U).val)\n            countingPolynomial\n      let extremalValue : ℕ :=\n        ((Finset.Icc 1 flats.card).filter fun j =>\n          0 < ((profiles.filter fun a => j ≤ (profileImage a).card).sum profileCount)).card\n      ((2 ^ (k - r + 1) ≤ n - r + 1 ∧ ¬ attainableSize flats.card) →\n        IsGreatest {d : ℕ | attainableSize d} extremalValue) ∧\n      (∀ S : Finset ℤ, realizes S ↔\n        0 < ((profiles.filter fun a => profileImage a = S).sum profileCount))\n",
+    "state": "preparing",
+    "target_digest": "9653de5f6f9350a8f79ad61b132cdb383406c0a88ca54c953ad0c184784c3e33"
+  },
+  "target_id": "proposition"
+}

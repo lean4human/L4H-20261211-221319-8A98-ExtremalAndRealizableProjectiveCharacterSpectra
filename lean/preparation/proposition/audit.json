@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one and codimension equal to dimension satisfy the hypotheses, including at the minimum budget.",
+      "clause": "finite-field-domain",
+      "conclusion": "Both assertions in the final conjunction share precisely this outer parameter domain.",
+      "definitions": "The field cardinality is the prime power in the paper. Functions on the dimension index give the coordinate vector space.",
+      "dependencies": "Finite fields of every prime-power order realize the paper’s field parameters. Natural subtraction agrees with integer subtraction on the stated range.",
+      "hypotheses": "The three inequalities enforce positive codimension bounded by dimension, with a budget at least the dimension.",
+      "nonvacuity": "Coordinate lines give spanning multisets within the budget for every allowed finite field and dimension.",
+      "quantifiers": "The target ranges over every finite field and all dimension, codimension, and budget parameters.",
+      "scope_and_credit": "Pages two and three of the preprint give the common domain for both requests by Shitao Li, Yang Li and Gaojun Luo.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At full codimension the zero subspace is the unique flat. In ambient dimension one it is also the unique hyperplane.",
+      "clause": "projective-points-and-flats",
+      "conclusion": "Taking the image under span removes repeated subspaces and makes the flat family independent of the choice of generating subsets.",
+      "definitions": "Rank one gives a projective point, rank equal to dimension minus codimension gives a tested flat, and rank one below the ambient dimension gives a hyperplane.",
+      "dependencies": "Finite submodule rank, the span of a subspace carrier, and containment of vector subspaces implement geometric incidence.",
+      "hypotheses": "The ambient vector space is finite and the outer inequalities keep the prescribed flat rank between zero and the ambient dimension.",
+      "nonvacuity": "Coordinate subspaces give members of the prescribed rank, so the flat family always has at least one member.",
+      "quantifiers": "Every subspace is represented because its finite carrier can be chosen in the powerset enumeration.",
+      "scope_and_credit": "The point and empty-flat conventions are stated in Subsection Two dot One, on page five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated points count separately. Positive ambient dimension excludes the empty list by the spanning requirement.",
+      "clause": "spanning-occurrences",
+      "conclusion": "The complete spectrum of the spanning list equals the proposed set. Each spanning multiset admits a listing with its original multiplicities.",
+      "definitions": "Each point multiplicity is the number of its occurrences. The supremum of the listed point subspaces is their linear span.",
+      "dependencies": "The correspondence uses finite occurrence counts and the join of the one-dimensional subspaces with positive multiplicity.",
+      "hypotheses": "The length is bounded above by the budget and the point subspaces jointly span the ambient space.",
+      "nonvacuity": "A list of coordinate lines meets the spanning and budget conditions even at the smallest allowed budget.",
+      "quantifiers": "Realizability quantifies existentially over a length and a list at that length for each proposed finite integer set.",
+      "scope_and_credit": "Pages two and five define spanning multisets and total multiplicity. Problem Five dot Two uses a budget that allows all smaller lengths.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty flat contributes zero even for a spanning list. Distinct flats with equal character contribute one common spectrum value.",
+      "clause": "characters-and-attainable-sizes",
+      "conclusion": "Taking the greatest attainable size expresses the paper’s maximum cardinality of the set of characters.",
+      "definitions": "A character counts the indices whose point lies in a flat, and the set image retains each distinct integer value once.",
+      "dependencies": "The Lean image uses integer-cast counts and set cardinality. The same incidence count applies to every occurrence of a repeated point.",
+      "hypotheses": "The realization predicate supplies both full span and the length bound before its spectrum enters the attainable size set.",
+      "nonvacuity": "A basis supplies a realized spectrum, and every spectrum has size bounded above by the number of flats.",
+      "quantifiers": "Every flat contributes a character, and an attainable size arises from some entire realized spectrum.",
+      "scope_and_credit": "The introduction on page two and Subsection Two dot One on page five distinguish a set of characters from their distribution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality in the power test belongs to the lower boundary. The first budget attaining the flat count is outside the strict upper boundary.",
+      "clause": "intermediate-range",
+      "conclusion": "The extremal assertion is required only when both tests hold. The interior codimensions are the authors’ emphasis in the prose.",
+      "definitions": "The stable threshold is the first admissible budget that realizes as many distinct characters as there are flats.",
+      "dependencies": "Increasing the budget preserves feasible systems. The binary labeling on page three ensures a finite stable threshold, and the flat count is a universal upper bound.",
+      "hypotheses": "The weak power bound takes the complement of the strict sufficient full-spectrum range. Failure to attain the flat count is equivalent to lying below the stable threshold.",
+      "nonvacuity": "Over the two-element field in dimension four at codimension two and budget nine, the interval bound is eight and the flat count is thirty-five.",
+      "quantifiers": "The range restriction applies to the extremal assertion separately for each allowed field, dimension, codimension, and budget.",
+      "scope_and_credit": "Problem Five dot Two uses the regimes defined in the introduction and the sufficient range given by Theorem One dot Two, part one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero occurrences contribute the unit term at every hyperplane subset. These contributions cancel in positive ambient dimension.",
+      "clause": "incidence-counting-polynomial",
+      "conclusion": "The product powers record ordered occurrences with repetitions. The sign sum retains the spanning lists, with their exponents recording all flat characters.",
+      "definitions": "A point contributes a product of exactly the incident-flat variables when it lies in every selected hyperplane. The outer polynomial has integer coefficients.",
+      "dependencies": "Polynomial multiplication adds incidence exponents. Hyperplane inclusion and inclusion-exclusion give the survival condition for each list.",
+      "hypotheses": "Every proper linear span lies in a hyperplane. The test for an empty hyperplane subset includes every point.",
+      "nonvacuity": "Basis lists contribute surviving terms at an admissible length, so some character profile has positive count.",
+      "quantifiers": "The construction sums over every hyperplane subset and uses each length from zero through the budget inclusive.",
+      "scope_and_credit": "The coefficient expression is the frozen registration’s answer form for the original questions. The authors supply the incidence problem and its terminology.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exponent sum includes every flat and permits zero entries. If the only flat is empty, its only realizable entry is zero.",
+      "clause": "profiles-and-coefficients",
+      "conclusion": "The coefficient records the number of spanning lists with that entire profile, so positivity detects an attainable profile.",
+      "definitions": "The profile image is the set of attained integer values. A coefficient is extracted at the monomial whose exponent at each flat is the given profile entry.",
+      "dependencies": "The indexing uses the flat subtype, bounded natural exponents, and integer coefficient extraction from the same counting polynomial.",
+      "hypotheses": "Each character of a list at admissible length is a nonnegative incidence count bounded by the length and thus by the budget.",
+      "nonvacuity": "A spanning basis gives an in-range profile, and all profiles are indexed regardless of their attainability.",
+      "quantifiers": "The full function space enumerates every profile that assigns a character between zero and the budget to each flat.",
+      "scope_and_credit": "The profile and coefficient notation specifies the frozen answer form for the character map described on page two of the preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The flat-count threshold is included in the summation. The intermediate-range hypotheses force its positivity test to fail.",
+      "clause": "exact-extremal-value",
+      "conclusion": "A threshold passes exactly when some attainable size reaches it. Their number is the greatest attainable size, including its attainment and upper bound.",
+      "definitions": "The sum at a threshold pools the coefficients of precisely the profiles whose set of distinct entries has at least that size.",
+      "dependencies": "The conclusion uses positivity of integer counts and the initial interval of thresholds reached by the largest attainable spectrum.",
+      "hypotheses": "The finite spectrum size is bounded by the flat count, and the coefficients count spanning lists with admissible length.",
+      "nonvacuity": "Basis configurations guarantee a feasible size, and the four-dimensional binary example shows that the guarded range can occur.",
+      "quantifiers": "The calculation counts each integer threshold from one through the number of flats under the intermediate-range hypotheses.",
+      "scope_and_credit": "The first sentence of Problem Five dot Two asks for the extremal function. The incidence expression computes it directly from the inputs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Negative values and values above the budget yield no matching profiles. An empty candidate set cannot be the image of the nonempty flat family.",
+      "clause": "all-realizable-spectra",
+      "conclusion": "A spanning witness contributes a positive count, and a positive coefficient sum supplies a spanning witness of the prescribed spectrum.",
+      "definitions": "A realized spectrum is an exact set of flat characters of one spanning multiset. The sum on the right uses exact equality of profile images.",
+      "dependencies": "Every permissible multiset can be listed, and integer coefficients count lists. Counting order affects multiplicity of a witness, with the same positivity criterion.",
+      "hypotheses": "The witnessing list must respect the budget and span the ambient space, as encoded in the earlier realization definition.",
+      "nonvacuity": "The spectrum of a coordinate basis is a positive example. At full codimension the singleton containing zero occurs.",
+      "quantifiers": "The equivalence is asserted for every finite set of integers in the full parameter domain, with existence of a multiset on its left side.",
+      "scope_and_credit": "The second sentence of Problem Five dot Two asks for all finite integer spectra that occur. Section Five states that the two requests are related.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0ed0017ec839b613103733d6cd6d6ea467ada4a4e96e8f02365402bb68d9d67e",
+  "repository": "lean4human/L4H-20261211-221319-8A98-ExtremalAndRealizableProjectiveCharacterSpectra",
+  "reviewer_operation": "site-review-zJWoBD8P2dcw5_vRvX8qXwvIaF5RuyvYMj5vBBJRs4U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The two assertions in the final Lean conjunction correspond to the two requests of Problem Five dot Two, Section Five, on page twenty-four of the fixed Li, Li and Luo preprint. Pages two, three and five supply the domain, spanning multiset and character definitions, the stable threshold and the known full-spectrum range. The README states a coefficient formula in the fixed incidence geometry, and the target asserts the greatest attainable value calculated from it and the exact classification of every candidate finite integer spectrum. The coefficient construction and its two uses are covered by the anchored clauses. The neighboring questions concern attaining the interval bound and improving the stable threshold bounds.",
+  "source_digest": "7326c511499e44dd36f54af4a9277f56e155b27032b3231b94860ad480c5fa28",
+  "target_id": "proposition"
+}
