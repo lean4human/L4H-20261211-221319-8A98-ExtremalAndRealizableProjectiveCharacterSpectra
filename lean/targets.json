@@ -24,6 +24,30 @@
           "value": "确定中间预算区间内不同特征值个数的最大值，并用点与平坦的关联关系判定给定预算内每个候选谱能否实现。"
         }
       },
+      "review": {
+        "boundary_cases": "The weak lower endpoint and strict threshold cut are preserved. At codimension equal to the dimension the sole flat is empty, its character is zero, and the realizability clause is still in force.",
+        "correspondence": {
+          "conclusion": "The target asserts that the indicated coefficient count is the greatest attainable size in the intermediate range. It also asserts that positivity of the coefficient sum with prescribed image is equivalent to realization at every admissible budget.",
+          "correspondence": "The character of a flat counts the occurrences of point lines it contains. A power of the point-incidence sum records ordered lists of point occurrences by their complete exponent profiles. The signed hyperplane sum expresses the selection of lists with full span. The image of each remaining profile records the distinct characters.",
+          "definitions": "A projective point is a one-dimensional vector subspace. The tested flats have vector dimension equal to the ambient dimension minus their codimension. The character sums point multiplicities on each flat, and the spectrum is the image of those sums.",
+          "hypotheses": "The field is finite, the codimension is positive and at most the dimension, and the dimension is at most the budget. The first conclusion also requires that the budget be outside the known strict sufficient range and below the first budget that attains the flat count.",
+          "reviewer": "site-review-wc4HdNsBXprNh2-Ihs-GAHj8xTho0KCyEZbmLX0ORw8",
+          "scope": "Both requests of Problem Five dot Two are covered. The authorial emphasis on interior codimension guides the extremal question. The coefficient formulas are proposed by the registration. The necessity theorem registered for Problem Five dot One concerns a separate request.",
+          "source_statement": "The first sentence of Problem Five dot Two on page twenty-four requests the intermediate extremal value. Its second sentence asks for every finite integer set that is the character spectrum of a spanning projective multiset under the budget."
+        },
+        "dependencies": "The target imports Mathlib and defines the finite incidence objects internally. The revised constant has the same variable type and integer coefficient ring as the point polynomial. Topic CI checks elaboration of the frozen bytes.",
+        "domains": "The universal finite-field type represents every prime-power order. Natural dimensions and budgets represent the stated positive integer chain. A finite set of integers encodes an arbitrary candidate spectrum.",
+        "evidence": {
+          "audit_sha256": "af7504d3c606b09d5d9c71e7194816dbd113ce5393bd93dadb4c505d8a904770",
+          "owner_pull_request": 3,
+          "proposal_sha256": "3f5c26e37f8836f1728e7a127c6762f62c45a55e3343dd4a20260b21cb56ab34"
+        },
+        "nonvacuity": "A coordinate basis gives a spanning multiset of size equal to the dimension. The intermediate hypotheses also hold in an interior-codimension instance over the binary field in dimension four, codimension two, at budget nine.",
+        "preparer": "site-publication-5748cb8cb3517ddce55787003bc3ff34337c6b84",
+        "reviewer": "site-review-wc4HdNsBXprNh2-Ihs-GAHj8xTho0KCyEZbmLX0ORw8",
+        "source_sha256": "84a5dac33f2c44ae2487864ce1a4234950983a7561d2c219dc323042e615e216",
+        "target_digest": "8f6ea91c00d8dec5198c65eb2726b87fbbef2aa8da2aab8c11334148a0b448bd"
+      },
       "source": {
         "authors": [
           "Shitao Li",
@@ -36,7 +60,7 @@
         "revision": "5748cb8cb3517ddce55787003bc3ff34337c6b84",
         "sha256": "84a5dac33f2c44ae2487864ce1a4234950983a7561d2c219dc323042e615e216"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8f6ea91c00d8dec5198c65eb2726b87fbbef2aa8da2aab8c11334148a0b448bd"
     }
   }
