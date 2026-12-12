@@ -40,6 +40,40 @@ L_r(n,k,q)=\max_{\substack{M\ \mathrm{spanning}\\ |M|\le n}}|\Sigma_r(M)|.
 $$
 Put $b=|\mathcal F_r|$ and let $\nu_r(k,q)$ be the least budget at which $L_r(n,k,q)=b$. A multiset is full-spectrum if $|\Sigma_r(M)|=|M|-r+1$, and maximum-spectrum if $|\Sigma_r(M)|=b$.
 
+## Source attribution
+
+Authors: Shitao Li, Yang Li, Gaojun Luo
+
+Location: Section Five, Problem Five dot Two, on page twenty-four.
+
+Shitao Li, Yang Li and Gaojun Luo posed both requests in Problem Five dot Two and proved the full-spectrum construction and the exact point-flat case in Theorem One dot Two. The hyperplane inclusion-exclusion formula is the formalization used for this registration.
+
+Previous manuscript commit: `653bdb842b59ac8d7fb3ace2fcc93cfdfc9f2529`
+
+## 中文题面
+
+在 $2^{k-r+1}\le n-r+1$ 且 $n<\nu_r(k,q)$ 的中间区间内，确定 $L_r(n,k,q)$，尤其关注 $1<r<k-1$。更一般地，对上述定义域内的任意参数以及任意有限整数集 $S\subseteq\mathbb Z$，刻画何时存在总重数 $|M|\le n$ 的张成多重集 $M$ 使得 $\Sigma_r(M)=S$。
+
+Lean 目标用以下显式系数公式给出极值和可实现性判据。设 $\mathcal H$ 是 $V$ 的所有超平面的集合。对 $T\subseteq\mathcal H$，以 $\mathcal F_r$ 为下标集取整系数多项式的变量 $x_U$，定义
+$$
+B_T(\mathbf x)=
+\sum_{\substack{P\in\Pi\\ P\subseteq H\ \forall H\in T}}
+\prod_{\substack{U\in\mathcal F_r\\ P\subseteq U}}x_U,
+\qquad
+G(\mathbf x)=\sum_{T\subseteq\mathcal H}(-1)^{|T|}\sum_{m=0}^{n}B_T(\mathbf x)^m.
+$$
+对每个 $a\colon\mathcal F_r\to\{0,\ldots,n\}$，记 $I(a)=\{a(U):U\in\mathcal F_r\}$ 及 $C(a)=[\prod_{U\in\mathcal F_r}x_U^{a(U)}]G(\mathbf x)$，其中方括号表示提取所指单项式的系数。
+
+证明中间区间内的极值公式，以及适用于上述整个定义域的可实现性判据。
+$$
+L_r(n,k,q)=\sum_{j=1}^{b}\mathbf 1\!\left\{\sum_{a:\,|I(a)|\ge j} C(a)>0\right\},
+$$
+$$
+\exists M\quad \bigl(M\text{ 张成}\ \land\ |M|\le n\ \land\ S=\Sigma_r(M)\bigr)
+\quad\Longleftrightarrow\quad
+\sum_{a:\,I(a)=S} C(a)>0.
+$$
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace

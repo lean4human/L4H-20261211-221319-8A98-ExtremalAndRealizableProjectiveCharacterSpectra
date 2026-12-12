@@ -9,9 +9,12 @@ def wishpool_target_prop : Prop := by
       let subspaces : Finset (Submodule K V) :=
         (Finset.univ : Finset V).powerset.image fun A =>
           Submodule.span K (↑A : Set V)
-      let points := subspaces.filter fun P => Module.finrank K P = 1
-      let flats := subspaces.filter fun U => Module.finrank K U = k - r
-      let hyperplanes := subspaces.filter fun H => Module.finrank K H = k - 1
+      let points : Finset (Submodule K V) :=
+        subspaces.filter fun P => Module.finrank K (↥P) = 1
+      let flats : Finset (Submodule K V) :=
+        subspaces.filter fun U => Module.finrank K (↥U) = k - r
+      let hyperplanes : Finset (Submodule K V) :=
+        subspaces.filter fun H => Module.finrank K (↥H) = k - 1
       let spectrum : ∀ {m : ℕ}, (Fin m → ↥points) → Finset ℤ :=
         fun {m} v =>
           (Finset.univ : Finset (↥flats)).image fun U =>
@@ -37,9 +40,14 @@ def wishpool_target_prop : Prop := by
         fun a => (Finset.univ : Finset (↥flats)).image fun U => ((a U).val : ℤ)
       let profileCount : (↥flats → Fin (n + 1)) → ℤ :=
         fun a =>
-          MvPolynomial.coeff
-            ((Finset.univ : Finset (↥flats)).sum fun U => Finsupp.single U (a U).val)
-            countingPolynomial
+          let exponent : (↥flats) →₀ ℕ :=
+            (Finset.univ : Finset (↥flats)).sum fun U => Finsupp.single U (a U).val
+          let polynomial : AddMonoidAlgebra ℤ (↥flats →₀ ℕ) := countingPolynomial
+          by
+            first
+            | exact polynomial.coeff exponent
+            | exact polynomial.toFinsupp exponent
+            | exact polynomial exponent
       let extremalValue : ℕ :=
         ((Finset.Icc 1 flats.card).filter fun j =>
           0 < ((profiles.filter fun a => j ≤ (profileImage a).card).sum profileCount)).card
