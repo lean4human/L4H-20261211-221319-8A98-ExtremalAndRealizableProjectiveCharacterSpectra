@@ -48,7 +48,7 @@ Location: Section Five, Problem Five dot Two, on page twenty-four.
 
 Shitao Li, Yang Li and Gaojun Luo posed both requests in Problem Five dot Two and proved the full-spectrum construction and the exact point-flat case in Theorem One dot Two. The hyperplane inclusion-exclusion formula is the formalization used for this registration.
 
-Previous manuscript commit: `653bdb842b59ac8d7fb3ace2fcc93cfdfc9f2529`
+Previous manuscript commit: `4538b89c38df46d14d6f3349bfd0def675892509`
 
 ## 中文题面
 

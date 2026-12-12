@@ -33,7 +33,7 @@ def wishpool_target_prop : Prop := by
                 ((Finset.univ : Finset (↥flats)).sum fun U =>
                   Finsupp.single U (if P ≤ U.val then (1 : ℕ) else 0))
                 (1 : ℤ)
-          MvPolynomial.C ((-1 : ℤ) ^ T.card) *
+          (MvPolynomial.C ((-1 : ℤ) ^ T.card) : MvPolynomial (↥flats) ℤ) *
             (Finset.range (n + 1)).sum (fun m => pointPolynomial ^ m)
       let profiles : Finset (↥flats → Fin (n + 1)) := Finset.univ
       let profileImage : (↥flats → Fin (n + 1)) → Finset ℤ :=
